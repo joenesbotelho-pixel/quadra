@@ -1,0 +1,24 @@
+name: Publicar versão
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: # só compila, para testar
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # Executável único, sem depender do Visual C++ Redistributable.
+      RUSTFLAGS: -Ctarget-feature=+crt-static
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - name: Publicar
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          cp target/release/quadra.exe Quadra.exe
+          sha256sum Quadra.exe > Quadra.exe.sha256
+          gh release create "$GITHUB_REF_NAME" Quadra.exe Quadra.exe.sha256 --title "Quadra ${GITHUB_REF_NAME#v}" --generate-notes

@@ -31,7 +31,7 @@ Se os arquivos mudarem, o envio para com um aviso: compartilhe de novo para gera
     cargo run --example baixar -- <torrent ou magnet> <pasta> [segundos]
 
 Precisa do Rust e do Visual Studio Build Tools com o Windows SDK. O ícone sai de
-`assets/gerar_icone.py`.
+`assets/gerar_icone.py`. Enviar uma tag `v*` compila e publica a versão no GitHub.
 
 ## Código
 
