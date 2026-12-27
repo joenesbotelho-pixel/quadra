@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadra para Windows</title>
-<meta name="claude:search" content="Site do Quadra, um cliente BitTorrent para Windows com vários motores que montam juntos um arquivo. Página escura com um grande mosaico de peças em azul, laranja, verde e lilás, botão para baixar, telas do programa e respostas sobre portas e firewall.">
+<meta name="claude:search" content="Site do Quadra, um cliente BitTorrent para Windows com vários motores que montam juntos um arquivo. Página escura com um grande mosaico de peças em azul, laranja, verde e lilás, botão para baixar, demonstração interativa dos motores, telas do programa e respostas sobre portas e firewall.">
 <meta name="description" content="Cliente BitTorrent para Windows em que vários motores baixam partes diferentes e montam juntos um único arquivo.">
 <meta property="og:title" content="Quadra para Windows">
-<meta property="og:description" content="Vários motores, um arquivo só.">
+<meta property="og:description" content="Vários motores montam juntos um arquivo só. Sem anúncios, sem conta e sem instalador.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joenesbotelho-pixel.github.io/quadra/">
+<meta property="og:image" content="https://joenesbotelho-pixel.github.io/quadra/divulgacao.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
@@ -47,15 +51,32 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 summary{cursor:pointer;padding:18px 0;font-size:19px;font-weight:600}
 details p{margin:0 0 20px}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--dim);border-top:1px solid var(--line);padding:26px max(5vw,16px)}
-@media(max-width:900px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.topo .in,.lado{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:minmax(0,1fr)}#pecas{max-width:340px;margin:auto}nav .marca{width:100%}}
+.demo{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px 40px;align-items:start}
+#mapa{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+#mapa i{aspect-ratio:1;border-radius:18%;background:var(--k);opacity:.2}
+#mapa .ok{opacity:1}#mapa .nova{opacity:1;background:#fff}#mapa .ruim{opacity:1;background:var(--bg);box-shadow:inset 0 0 0 3px #ff7d7d}
+#motores{display:grid;gap:9px}#motores div{display:grid;grid-template-columns:74px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:15px}
+#motores u{height:8px;border-radius:4px;background:var(--line);overflow:hidden}#motores s{display:block;height:100%;background:var(--k)}
+#motores b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;align-items:center}
+button{font:inherit;font-weight:500;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:9px;background:#1b212e;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:#283044}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+#fala{margin:0;flex:1 1 300px;color:var(--ink)}
+.telas{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:14px}
+.telas figure{margin:0;flex:0 0 min(1000px,88%);scroll-snap-align:start}figcaption{margin-top:12px;color:var(--dim)}
+.lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:36px}.lista p{margin-top:6px}
+.tres{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+.tres li{border-top:6px solid var(--k);padding-top:18px}.tres p{margin-top:6px}
+.fim{background:var(--a);color:#0b0e14}.fim .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}.fim p{color:inherit;font-weight:500}.fim .botao{margin:0;background:#0b0e14;color:#fff}.fim .botao:hover{background:#1b212e}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.lista{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.topo .in,.lado{grid-template-columns:minmax(0,1fr)}.passos,.lista{grid-template-columns:minmax(0,1fr)}#mapa{grid-template-columns:repeat(16,minmax(0,1fr))}#pecas{max-width:340px;margin:auto}nav .marca{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav aria-label="Principal">
   <a class="marca" href="#topo"><img src="icone.png" alt="" width="30" height="30">Quadra</a>
-  <a href="#como">Como funciona</a><a href="#compartilhar">Compartilhar</a><a href="#duvidas">Dúvidas</a>
+  <a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#compartilhar">Compartilhar</a><a href="#duvidas">Dúvidas</a>
   <a href="https://github.com/joenesbotelho-pixel/quadra">GitHub</a>
 </nav>
 
@@ -65,24 +86,59 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;co
     <h1>Vários motores montam juntos um arquivo só</h1>
     <p>O Quadra é um cliente BitTorrent para Windows. Ele divide o download entre motores independentes, e você vê cada peça chegar na cor de quem a trouxe.</p>
     <a class="botao" href="https://github.com/joenesbotelho-pixel/quadra/releases/latest/download/Quadra.exe">Baixar para Windows</a>
-    <p class="nota">Windows 10 ou 11 de 64 bits. Um arquivo de cerca de 20 MB, sem instalador.</p>
+    <p class="nota">Windows 10 ou 11 de 64 bits. Grátis, sem anúncios, sem conta e sem instalador.</p>
   </div>
   <canvas id="pecas" role="img" aria-label="Símbolo do Quadra formado por peças que os quatro motores vão preenchendo"></canvas>
 </div></header>
 
-<section class="band cor"><div class="in">
+<section class="band cor" id="telas"><div class="in">
   <h2>O download inteiro em uma tela</h2>
-  <p>Velocidade de cada motor, mapa de peças, arquivos, peers, trackers e registro.</p>
-  <img style="margin-top:32px" src="tela.png" width="1224" height="804" alt="Tela do Quadra com quatro motores baixando e o mapa de peças colorido por motor">
+  <p>Você acompanha a velocidade de cada motor, o mapa de peças e quem está conectado, sem trocar de janela.</p>
+  <div class="telas" tabindex="0" role="region" aria-label="Telas do Quadra, role para o lado">
+    <figure><img src="tela.png" width="1224" height="804" alt="Quatro motores baixando, com o mapa de peças colorido por motor"><figcaption>Quatro motores trabalhando no mesmo arquivo</figcaption></figure>
+    <figure><img loading="lazy" src="oito-motores.png" width="1224" height="804" alt="Quadra com oito motores ligados"><figcaption>Até oito motores ligados ao mesmo tempo</figcaption></figure>
+    <figure><img loading="lazy" src="arquivos.png" width="1224" height="804" alt="Aba Arquivos com três arquivos marcados e o progresso de cada um"><figcaption>Escolha só os arquivos que você quer</figcaption></figure>
+    <figure><img loading="lazy" src="registro.png" width="1224" height="804" alt="Aba Registro com as peças validadas por cada motor"><figcaption>O registro mostra cada peça validada</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band" id="como"><div class="in">
-  <h2>Como os motores trabalham</h2>
+  <h2>Veja os motores trabalhando</h2>
+  <p>Ligue e desligue motores ou estrague uma peça para ver o que acontece. É uma demonstração simplificada: a velocidade real depende da sua internet e dos peers.</p>
+  <div class="demo">
+    <div id="mapa" role="img" aria-label="Mapa de peças da demonstração"></div>
+    <div id="motores"></div>
+    <div class="ctl">
+      <button id="menos">Desligar um motor</button><button id="mais">Ligar mais um</button><button id="estragar">Corromper uma peça</button><button id="denovo">Recomeçar</button>
+      <p id="fala" aria-live="polite"></p>
+    </div>
+  </div>
   <ol class="passos">
     <li><h3>Dividem</h3><p>O disco é validado e só o que falta é repartido em partes iguais.</p></li>
     <li><h3>Baixam</h3><p>Cada motor tem a sua porta, as suas conexões e a sua parte. Quem termina ajuda os outros.</p></li>
     <li><h3>Conferem</h3><p>Toda peça passa pela verificação SHA-1. A corrompida é baixada de novo por outro motor.</p></li>
     <li><h3>Ajustam</h3><p>São 4 motores no início e até 8. Um motor a mais só fica se a velocidade aumentar.</p></li>
+  </ol>
+</div></section>
+
+<section class="band cor" id="recursos"><div class="in">
+  <h2>O que já vem no Quadra</h2>
+  <div class="lista">
+    <div><h3>Link magnet e .torrent</h3><p>Cole o link com Ctrl+V ou solte o arquivo na janela.</p></div>
+    <div><h3>Três modos de dividir</h3><p>Uma parte por motor, peças raras primeiro ou do início ao fim.</p></div>
+    <div><h3>Retoma de onde parou</h3><p>O que já está no disco é validado, e só o que falta é baixado.</p></div>
+    <div><h3>Limites de velocidade</h3><p>Defina quanto o Quadra pode usar para baixar e para enviar.</p></div>
+    <div><h3>Banimento automático</h3><p>Quem envia dados corrompidos é bloqueado.</p></div>
+    <div><h3>Sem anúncios e sem conta</h3><p>As suas opções e a lista de torrents ficam salvas no seu computador.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Comece em três passos</h2>
+  <ol class="tres">
+    <li style="--k:var(--a)"><h3>Baixe o Quadra.exe</h3><p>É um arquivo só. Guarde onde quiser e abra com dois cliques.</p></li>
+    <li style="--k:var(--b)"><h3>Permita no firewall</h3><p>Quando o Windows perguntar, permita o acesso para poder receber conexões.</p></li>
+    <li style="--k:var(--c)"><h3>Cole um link magnet</h3><p>Escolha a pasta, clique em Baixar e acompanhe as peças chegando.</p></li>
   </ol>
 </div></section>
 
@@ -101,6 +157,11 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;co
   <details><summary>O Windows mostrou um aviso ao abrir</summary><p>O programa ainda não tem assinatura digital, e o SmartScreen pode avisar sobre isso. Cada versão no GitHub traz o código SHA-256 para você conferir o arquivo baixado.</p></details>
   <details><summary>O que ainda não existe</summary><p>uTP, criptografia de protocolo, abertura automática de portas (UPnP) e torrents somente v2.</p></details>
   <details><summary>O que posso baixar e compartilhar?</summary><p>Conteúdo seu ou que você tenha autorização para distribuir. No BitTorrent, os outros participantes veem o seu endereço IP.</p></details>
+</div></section>
+
+<section class="band fim"><div class="in">
+  <div><h2>Baixe o Quadra 1.0.0</h2><p>Para Windows 10 ou 11 de 64 bits, com cerca de 20 MB.</p></div>
+  <a class="botao" href="https://github.com/joenesbotelho-pixel/quadra/releases/latest/download/Quadra.exe">Baixar para Windows</a>
 </div></section>
 </main>
 
@@ -147,6 +208,57 @@ function anda(agora){
   if(t<1.35)requestAnimationFrame(anda);
 }
 if(!parado)requestAnimationFrame(anda);
+
+// Demonstração: cada motor tem um trecho; quem termina ajuda o mais atrasado.
+const TOTAL=240,CORES=[...cores,'#c98500','#8b6cf5','#5a9e1f','#0f9fc4'],$=i=>document.getElementById(i);
+const mapa=$('mapa'),lista=$('motores'),fala=$('fala'),vel=[1,.82,.93,.74,.88,.7,.96,.8];
+mapa.innerHTML='<i></i>'.repeat(TOTAL);
+const cel=[...mapa.children];
+let n=4,dono,feita,meta,carga;
+function divide(){
+  const falta=[];for(let i=0;i<TOTAL;i++)if(!feita[i])falta.push(i);
+  falta.forEach((p,i)=>meta[p]=Math.floor(i*n/falta.length));
+}
+function mostra(){
+  const q=Array(n).fill(0);let prontas=0;
+  cel.forEach((c,i)=>{c.style.setProperty('--k',CORES[feita[i]?dono[i]:meta[i]]);c.className=feita[i]?(feita[i]>1?'nova':'ok'):(feita[i]===null?'ruim':'');if(feita[i]){prontas++;if(dono[i]<n)q[dono[i]]++}});
+  lista.innerHTML=q.map((v,e)=>`<div style="--k:${CORES[e]}"><span>Motor ${e+1}</span><u><s style="width:${Math.min(100,v*100*n/TOTAL)}%"></s></u><b>${v}</b></div>`).join('');
+  $('menos').disabled=n<2||prontas===TOTAL;$('mais').disabled=n>7||prontas===TOTAL;$('estragar').disabled=!prontas;
+  return prontas;
+}
+function pega(e){
+  let p=meta.findIndex((m,i)=>m===e&&!feita[i]);
+  if(p<0){ // ajuda quem tem mais peças pela frente, começando pelo fim
+    const r=Array(n).fill(0);meta.forEach((m,i)=>{if(!feita[i])r[m]++});
+    const v=r.indexOf(Math.max(...r));
+    if(r[v])for(let i=TOTAL-1;i>=0;i--)if(meta[i]===v&&!feita[i]){p=i;break}
+  }
+  if(p>=0){feita[p]=2;dono[p]=e;meta[p]=e}
+}
+function passo(){
+  feita.forEach((f,i)=>{if(f===2)feita[i]=1});
+  for(let e=0;e<n;e++){carga[e]+=vel[e]*.5;if(carga[e]>=1){carga[e]--;pega(e)}}
+}
+function comeca(quanto){
+  dono=Array(TOTAL).fill(0);feita=Array(TOTAL).fill(0);meta=Array(TOTAL).fill(0);carga=Array(8).fill(0);
+  divide();for(let i=0;i<quanto;i++)passo();mostra();
+}
+$('mais').onclick=()=>{n++;divide();mostra();fala.textContent=`O motor ${n} entrou, e o que falta foi redividido.`};
+$('menos').onclick=()=>{n--;divide();mostra();fala.textContent=`O motor ${n+1} saiu. Os outros assumiram a parte dele.`};
+$('denovo').onclick=()=>{comeca(0);fala.textContent='O que falta foi dividido em partes iguais.'};
+$('estragar').onclick=()=>{
+  const prontas=feita.flatMap((f,i)=>f?[i]:[]),p=prontas[Math.floor(Math.random()*prontas.length)],antes=dono[p];
+  feita[p]=null;meta[p]=n>1?(antes+1)%n:0;mostra();
+  fala.textContent=n>1?`Uma peça do motor ${antes+1} falhou na verificação e passou para o motor ${meta[p]+1}.`:'Uma peça falhou na verificação e será baixada de novo.';
+};
+comeca(60);fala.textContent='Cada cor é o trecho de um motor.';
+let visivel=false,acabou=false;
+const io=new IntersectionObserver(l=>visivel=l[0].isIntersecting);io.observe(mapa);
+setInterval(()=>{
+  if(!visivel)return;
+  if(feita.every(f=>f===1)){if(!acabou)fala.textContent='Arquivo completo. Cada peça mostra a cor de quem a trouxe.';acabou=true;return}
+  acabou=false;passo();mostra();
+},parado?700:170);
 }
 </script>
 </body>

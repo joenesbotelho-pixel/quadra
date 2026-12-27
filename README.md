@@ -11,7 +11,7 @@ Cliente BitTorrent em Rust com vários motores (4 ao começar, até 8) que monta
 
 ## Baixar
 
-[Quadra.exe](https://github.com/joenesbotelho-pixel/quadra/releases/latest/download/Quadra.exe), para Windows 10 ou 11 de 64 bits. Não precisa instalar.
+[Quadra.exe](https://github.com/joenesbotelho-pixel/quadra/releases/latest/download/Quadra.exe), para Windows 10 ou 11 de 64 bits. Não precisa instalar. Conheça o programa no [site do Quadra](https://joenesbotelho-pixel.github.io/quadra/).
 
 ![Quadra durante um download](docs/tela.png)
 
