@@ -49,3 +49,10 @@ Precisa do Rust e do Visual Studio Build Tools com o Windows SDK. O ícone sai d
 ## Ainda não tem
 
 uTP, criptografia de protocolo, abertura automática de portas (UPnP), torrents só v2.
+
+## Créditos
+
+Criado por [joenesbotelho-pixel](https://github.com/joenesbotelho-pixel).
+
+Feito em Rust com [egui](https://github.com/emilk/egui) (interface), [Tokio](https://tokio.rs) (rede),
+[mainline](https://github.com/pubky/mainline) (DHT) e [reqwest](https://github.com/seanmonstar/reqwest) (trackers HTTP).

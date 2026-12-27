@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadra para Windows</title>
 <meta name="claude:search" content="Site do Quadra, um cliente BitTorrent para Windows com vários motores que montam juntos um arquivo. Página escura com um grande mosaico de peças em azul, laranja, verde e lilás, botão para baixar, demonstração interativa dos motores, telas do programa e respostas sobre portas e firewall.">
+<meta name="author" content="joenesbotelho-pixel">
 <meta name="description" content="Cliente BitTorrent para Windows em que vários motores baixam partes diferentes e montam juntos um único arquivo.">
 <meta property="og:title" content="Quadra para Windows">
 <meta property="og:description" content="Vários motores montam juntos um arquivo só. Sem anúncios, sem conta e sem instalador.">
@@ -50,6 +51,7 @@ nav img{width:30px;border:0;border-radius:0}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:18px 0;font-size:19px;font-weight:600}
 details p{margin:0 0 20px}
+.cred{flex:1 0 100%;max-width:none;margin:0 0 10px}.cred strong{color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--dim);border-top:1px solid var(--line);padding:26px max(5vw,16px)}
 .demo{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px 40px;align-items:start}
 #mapa{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
@@ -165,7 +167,8 @@ button:hover:not(:disabled){background:#283044}button:disabled{opacity:.4;cursor
 </div></section>
 </main>
 
-<footer><span>Quadra 1.0.0</span><a href="https://github.com/joenesbotelho-pixel/quadra/releases">Todas as versões</a><a href="https://github.com/joenesbotelho-pixel/quadra">Código no GitHub</a></footer>
+<footer id="creditos"><p class="cred">Criado por <a href="https://github.com/joenesbotelho-pixel"><strong>joenesbotelho-pixel</strong></a>. Feito em Rust com <a href="https://github.com/emilk/egui">egui</a>, <a href="https://tokio.rs">Tokio</a>, <a href="https://github.com/pubky/mainline">mainline</a> e <a href="https://github.com/seanmonstar/reqwest">reqwest</a>. Fonte do site: <a href="https://fonts.google.com/specimen/Barlow">Barlow</a>.</p>
+<span>Quadra 1.0.0</span><a href="https://github.com/joenesbotelho-pixel/quadra/releases">Todas as versões</a><a href="https://github.com/joenesbotelho-pixel/quadra">Código no GitHub</a></footer>
 
 <script>
 {
